@@ -46,6 +46,12 @@ def get_list_of_divisors_upto_number(number):
     return results
 
 if __name__ == "__main__":
+    number = pow(10,1)
+    results = get_list_of_divisors_upto_number(number)
+    pprint(results)
+    
     number = pow(10,6)
     results = get_list_of_divisors_upto_number(number)
     pprint(results[-1])
+
+
