@@ -53,5 +53,10 @@ if __name__ == "__main__":
     number = pow(10,6)
     results = get_list_of_divisors_upto_number(number)
     pprint(results[-1])
-
+    
+    start = pow(10,12)-100
+    end = pow(10,12)
+    results = get_list_of_divisors_for_range(start,end)
+    pprint(results)
+    pprint(len(results))
 
