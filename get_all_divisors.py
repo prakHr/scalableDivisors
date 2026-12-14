@@ -45,6 +45,17 @@ def get_list_of_divisors_upto_number(number):
     results = results2
     return results
 
+def get_list_of_divisors_for_individual_range(start, end):
+    end += 1
+    results = []
+    for i in range(start,end):
+        my_dict = {"number":i}
+        results.append(my_dict)
+    num_cores = max(multiprocessing.cpu_count()//2,1)
+    with WorkerPool(n_jobs=num_cores,daemon=False) as pool:
+        results = pool.map(get_list_of_divisors,results,progress_bar=True)
+    return results
+
 if __name__ == "__main__":
     number = pow(10,1)
     results = get_list_of_divisors_upto_number(number)
@@ -56,7 +67,6 @@ if __name__ == "__main__":
     
     start = pow(10,12)-100
     end = pow(10,12)
-    results = get_list_of_divisors_for_range(start,end)
+    results = get_list_of_divisors_for_individual_range(start,end)
     pprint(results)
     pprint(len(results))
-
